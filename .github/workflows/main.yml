@@ -1,0 +1,22 @@
+name: Frontend CI
+
+on: [push, pull_request]
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - run: npm ci
+
+      - run: npm test -- --watchAll=false --runInBand
+        env:
+          CI: true
+
+      - run: npm run build
