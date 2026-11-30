@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Production build
+build/
+
+# Test coverage
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# System files
+.DS_Store
+
+# Logs
+*.log
